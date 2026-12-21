@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Stock record should be created successfully,Stock record created successfully; test passed,PASS,test_inventory.py - test_create_stock
+T02,Missing input file,Missing input file should be handled safely,Missing input file returned empty list,PASS,test_inventory.py - test_empty_input
+T03,Constraint violation,Negative stock quantity should be rejected,Negative quantity rejected with ValueError,PASS,test_inventory.py - test_negative_stock

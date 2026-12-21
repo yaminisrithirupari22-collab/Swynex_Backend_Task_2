@@ -2,7 +2,7 @@ import csv
 import json
 import os
 
-INPUT_FILE = "input/practice-data (1).csv"
+INPUT_FILE = "input/practice-data .csv"
 OUTPUT_FILE = "output/inventory.json"
 
 

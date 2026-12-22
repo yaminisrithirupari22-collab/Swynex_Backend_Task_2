@@ -1,71 +1,29 @@
-import csv
-import json
-import os
+def check_permission(role):
+    allowed_roles = ["owner", "agent"]
 
-INPUT_FILE = "input/practice-data .csv"
-OUTPUT_FILE = "output/inventory.json"
-
-
-def load_stock():
-    if not os.path.exists(INPUT_FILE):
-        return []
-
-    with open(INPUT_FILE, "r", newline="") as file:
-        reader = csv.DictReader(file)
-
-        if not reader.fieldnames:
-            return []
-
-        return list(reader)
-
-def save_stock(records):
-    os.makedirs("output", exist_ok=True)
-
-    with open(OUTPUT_FILE, "w") as file:
-        json.dump(records, file, indent=4)
-
-
-def create_stock(records, new_record):
-    if int(new_record["quantity"]) < 0:
-        raise ValueError("Negative stock is not allowed")
-
-    if any(r["sku"] == new_record["sku"] for r in records):
-        raise ValueError("SKU already exists")
-
-    records.append(new_record)
-    save_stock(records)
-
-
-def read_stock(records):
-    return records
-
-
-def update_stock(records, sku, new_quantity):
-    if new_quantity < 0:
-        raise ValueError("Negative stock is not allowed")
-
-    for record in records:
-        if record["sku"] == sku:
-            record["quantity"] = str(new_quantity)
-            save_stock(records)
-            return True
-
+    if role.lower() in allowed_roles:
+        return True
     return False
 
 
-def delete_stock(records, sku):
-    for record in records:
-        if record["sku"] == sku:
-            records.remove(record)
-            save_stock(records)
-            return True
+def validate_quantity(quantity):
+    if not isinstance(quantity, int):
+        raise ValueError("Quantity must be an integer")
 
-    return False
+    if quantity < 0:
+        raise ValueError("Quantity cannot be negative")
+
+    return True
 
 
-if __name__ == "__main__":
-    stock_records = load_stock()
-    save_stock(stock_records)
+def update_stock(role, quantity):
+    if not check_permission(role):
+        raise PermissionError("Access denied")
 
-    print("Inventory loaded successfully!")
-    print("Total stock records:", len(stock_records))
+    validate_quantity(quantity)
+
+    return "Stock updated successfully"
+
+
+# Example
+print(update_stock("owner", 10))

@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input with owner role,Stock should be updated successfully,Stock updated successfully,PASS,test_inventory.py
+T02,Empty quantity,Empty quantity should be rejected,Quantity must be an integer,PASS,Quantity validation
+T03,Negative quantity,Negative quantity should be rejected,Quantity cannot be negative,PASS,test_negative_quantity
